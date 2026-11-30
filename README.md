@@ -66,8 +66,8 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=Artiffect&custom_title=Artiffect%27s%20Contribution%20Graph&bg_color=161616&color=c3a6e6&line=f08ac0&point=e6e6e6&area_color=f08ac0&title_color=f08ac0&area=true&hide_border=true">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Artiffect&custom_title=Artiffect%27s%20Contribution%20Graph&bg_color=ffffff&color=7b5fb5&line=c8458a&point=1f1f1f&area_color=e58fbb&title_color=c8458a&area=true&hide_border=true" alt="contribution graph">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <img src="assets/activity-light.svg" width="100%" alt="activity — contributions in the last 31 days">
 </picture>
 
 <picture>

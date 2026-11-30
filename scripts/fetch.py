@@ -66,7 +66,7 @@ query($login: String!) {
     contributionsCollection {
       contributionCalendar {
         totalContributions
-        weeks { contributionDays { contributionCount } }
+        weeks { contributionDays { date contributionCount } }
       }
     }
   }
@@ -87,9 +87,10 @@ def contributions_from_page(login):
             counts[dates[tid]] = 0 if n == "No" else int(n)
     if len(counts) < 300:
         raise ValueError(f"날짜 {len(counts)}개만 읽힘")
-    daily = [counts[k] for k in sorted(counts)]
+    days = sorted(counts.items())                 # [(날짜, 기여 수)] 오래된 순
+    daily = [n for _, n in days]
     weeks = [sum(daily[max(0, i - 7):i]) for i in range(len(daily), 0, -7)][:52][::-1]
-    return weeks, sum(daily)
+    return weeks, sum(daily), days[-31:]
 
 
 def fetch_github(login, token, exclude):
@@ -101,12 +102,13 @@ def fetch_github(login, token, exclude):
     # 잔디: 프로필 페이지와 같은 숫자(비공개 저장소 기여 포함)를 쓰려고 페이지에서 직접 읽고,
     # 실패하면 API 값(공개 기여만)으로 대신한다
     try:
-        weeks, contribs_1y = contributions_from_page(login)
+        weeks, contribs_1y, days = contributions_from_page(login)
     except Exception as e:  # 페이지 구조가 바뀌었거나 접속 실패
         print(f"  잔디 페이지 읽기 실패({e}) → API 값 사용")
         cal = user["contributionsCollection"]["contributionCalendar"]
         weeks = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]][-52:]
         contribs_1y = cal["totalContributions"]
+        days = [(d["date"], d["contributionCount"]) for w in cal["weeks"] for d in w["contributionDays"]][-31:]
 
     # 작성한 공개 커밋 수 (검색 API)
     commits = gh(f"/search/commits?q=author:{login}&per_page=1")["total_count"]
@@ -143,6 +145,7 @@ def fetch_github(login, token, exclude):
         "commits": commits,
         "contribs_1y": contribs_1y,
         "weeks": weeks,
+        "days": days,          # 최근 31일 [날짜, 기여 수] — activity 그래프용
         "languages": top,
         "recent_repos": recent,
         "recent_commits": recent_commits,

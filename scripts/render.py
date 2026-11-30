@@ -4,6 +4,7 @@
     assets/btop-{dark,light}.svg      btop (잔디 그래프 · 언어 비율 · 최근 저장소)
     assets/h01-{dark,light}.svg ...   섹션 제목 (파워라인 칸)
     assets/stack-{dark,light}.svg     기술 스택 (카테고리별 아이콘 줄)
+    assets/activity-{dark,light}.svg  최근 31일 기여 그래프 (외부 서비스 대신)
     assets/gitlog-{dark,light}.svg    최근 공개 커밋 (git log)
     assets/spotify-{dark,light}.svg   마지막으로 들은 곡 (플레이어)
     assets/footer-{dark,light}.svg    마무리 (exit)
@@ -348,6 +349,46 @@ def stack(t, cfg, mode):
     return window(t, y + 10, "stack", "\n  ".join(body))
 
 
+# ================================================================ 4-0. activity (최근 31일 기여 그래프, 너비 가득)
+def activity(t, cfg, gh, now):
+    """❯ gh contrib --days 31 : 하루 기여 수를 선과 면으로. 외부 그래프 서비스 대신 직접 그린다."""
+    import math
+    days = gh.get("days") or []
+    body = [text(18, 60, [("❯ ", t["pink"], True), ("gh contrib --days 31", t["fg"], False)])]
+    if not days:
+        body.append(text(18, 88, [("No contribution data.", t["dim"], False)], size=13))
+        return window(t, 108, "activity", "\n  ".join(body))
+
+    counts = [n for _, n in days]
+    total, peak = sum(counts), max(counts)
+    body.append(text(W - 18, 60, [(f"{total:,} contributions · peak {peak}", t["dim"], False)], size=13, anchor="end"))
+
+    # 눈금: 0 부터 위로 4칸 안쪽이 되는 깔끔한 간격
+    step = next(s for s in (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000) if math.ceil(max(peak, 1) / s) <= 4)
+    top_v = math.ceil(max(peak, 1) / step) * step
+    x0, x1, y0, y1 = 64, W - 44, 92, 262          # 그래프 영역 (y0 위, y1 아래)
+    px = lambda i: x0 + i * (x1 - x0) / (len(counts) - 1)
+    py = lambda v: y1 - v / top_v * (y1 - y0)
+
+    for v in range(0, top_v + 1, step):           # 가로 눈금선 + 왼쪽 숫자
+        body.append(f'<line x1="{x0}" y1="{py(v):.1f}" x2="{x1}" y2="{py(v):.1f}" stroke="{t["track"]}"/>')
+        body.append(text(x0 - 12, py(v) + 4, [(str(v), t["dim"], False)], size=12, anchor="end"))
+    for i, (d, _) in enumerate(days):             # 아래 날짜: 5일마다 + 마지막 날
+        if i % 5 == 0 or i == len(days) - 1:
+            body.append(text(px(i), y1 + 22, [(d[5:].replace("-", "/"), t["dim"], False)], size=12, anchor="middle"))
+
+    pts = " ".join(f"{px(i):.1f},{py(v):.1f}" for i, v in enumerate(counts))
+    area = f"M{x0},{y1} L" + " L".join(f"{px(i):.1f},{py(v):.1f}" for i, v in enumerate(counts)) + f" L{x1},{y1} Z"
+    body.append(f'<path class="out" d="{area}" fill="{t["lav"]}" fill-opacity=".18" style="animation-delay: .3s"/>')
+    body.append(f'<polyline class="out" points="{pts}" fill="none" stroke="{t["pink"]}" stroke-width="2" '
+                f'stroke-linejoin="round" style="animation-delay: .3s"/>')
+    dots = "".join(f'<circle cx="{px(i):.1f}" cy="{py(v):.1f}" r="{4 if v == peak and v else 3}" '
+                   f'fill="{t["pink"] if v == peak and v else t["bg"]}" stroke="{t["pink"]}" stroke-width="1.5"/>'
+                   for i, v in enumerate(counts))
+    body.append(f'<g class="out" style="animation-delay: .5s">{dots}</g>')
+    return window(t, y1 + 44, "activity", "\n  ".join(body))
+
+
 # ================================================================ 4. git log (너비 가득)
 def gitlog(t, cfg, gh, now):
     """❯ git log --oneline -5 : 최근 공개 커밋 (프로필 저장소 제외)"""
@@ -421,6 +462,7 @@ def main():
 
     for mode, t in THEMES.items():
         files = {"hero": hero(t, cfg, gh, art, now), "btop": btop(t, cfg, gh, now), "stack": stack(t, cfg, mode),
+                 "activity": activity(t, cfg, gh, now),
                  "gitlog": gitlog(t, cfg, gh, now), "spotify": spotify(t, cfg, sp, now),
                  "footer": footer(t, cfg, now)}
         for i, s in enumerate(cfg["sections"], 1):
