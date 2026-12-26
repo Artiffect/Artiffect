@@ -20,15 +20,15 @@
   <text x="450" y="21" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9a9a9a">git</text>
   <text class="m t" x="18.0" y="60" xml:space="preserve"><tspan fill="#f08ac0" font-weight="700">❯ </tspan><tspan fill="#e6e6e6">git log --oneline -5</tspan></text>
   <text class="m out" x="18.0" y="88" xml:space="preserve" font-size="13" style="animation-delay: 0.20s"><tspan fill="#c3a6e6">92667a8  </tspan><tspan fill="#e6e6e6">chore: 스프링 부트 4.2.1로 올리기 (#7)</tspan></text>
-  <text class="m out" x="882.0" y="88" xml:space="preserve" font-size="13" text-anchor="end" style="animation-delay: 0.20s"><tspan fill="#7a7a7a">viewfinder-backend · 3h</tspan></text>
+  <text class="m out" x="882.0" y="88" xml:space="preserve" font-size="13" text-anchor="end" style="animation-delay: 0.20s"><tspan fill="#7a7a7a">viewfinder-backend · 1d</tspan></text>
   <text class="m out" x="18.0" y="108" xml:space="preserve" font-size="13" style="animation-delay: 0.25s"><tspan fill="#c3a6e6">3584b24  </tspan><tspan fill="#e6e6e6">feat: 사진 받기 추가 (#6)</tspan></text>
-  <text class="m out" x="882.0" y="108" xml:space="preserve" font-size="13" text-anchor="end" style="animation-delay: 0.25s"><tspan fill="#7a7a7a">viewfinder-backend · 3h</tspan></text>
+  <text class="m out" x="882.0" y="108" xml:space="preserve" font-size="13" text-anchor="end" style="animation-delay: 0.25s"><tspan fill="#7a7a7a">viewfinder-backend · 1d</tspan></text>
   <text class="m out" x="18.0" y="128" xml:space="preserve" font-size="13" style="animation-delay: 0.30s"><tspan fill="#c3a6e6">6c7d6f3  </tspan><tspan fill="#e6e6e6">feat: DB 연결과 개발용 로그인 추가 (#4)</tspan></text>
-  <text class="m out" x="882.0" y="128" xml:space="preserve" font-size="13" text-anchor="end" style="animation-delay: 0.30s"><tspan fill="#7a7a7a">viewfinder-backend · 7d</tspan></text>
+  <text class="m out" x="882.0" y="128" xml:space="preserve" font-size="13" text-anchor="end" style="animation-delay: 0.30s"><tspan fill="#7a7a7a">viewfinder-backend · 8d</tspan></text>
   <text class="m out" x="18.0" y="148" xml:space="preserve" font-size="13" style="animation-delay: 0.35s"><tspan fill="#c3a6e6">4269fb8  </tspan><tspan fill="#e6e6e6">docs: 브랜치 보호와 리뷰 순서 추가 (#2)</tspan></text>
-  <text class="m out" x="882.0" y="148" xml:space="preserve" font-size="13" text-anchor="end" style="animation-delay: 0.35s"><tspan fill="#7a7a7a">viewfinder-backend · 9d</tspan></text>
+  <text class="m out" x="882.0" y="148" xml:space="preserve" font-size="13" text-anchor="end" style="animation-delay: 0.35s"><tspan fill="#7a7a7a">viewfinder-backend · 10d</tspan></text>
   <text class="m out" x="18.0" y="168" xml:space="preserve" font-size="13" style="animation-delay: 0.40s"><tspan fill="#c3a6e6">d6a26e6  </tspan><tspan fill="#e6e6e6">chore: CI와 OCI 감시 추가 (#1)</tspan></text>
-  <text class="m out" x="882.0" y="168" xml:space="preserve" font-size="13" text-anchor="end" style="animation-delay: 0.40s"><tspan fill="#7a7a7a">viewfinder-backend · 9d</tspan></text>
+  <text class="m out" x="882.0" y="168" xml:space="preserve" font-size="13" text-anchor="end" style="animation-delay: 0.40s"><tspan fill="#7a7a7a">viewfinder-backend · 10d</tspan></text>
   <rect x="1" y="1" width="898" height="188" rx="10" fill="none" stroke="#333333"/>
   </g>
 </svg>
